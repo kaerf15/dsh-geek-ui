@@ -1,0 +1,44 @@
+{
+  "name": "dsh-dockbar",
+  "version": "0.7.1",
+  "description": "DSH 底部控制底座：本地/线上 Web 应用舞台、内嵌 PTY 多终端与多 Agent CLI 编排、实时数据显示与 DSH 插件快捷按钮、跨源通知中心与全量对话式操控。",
+  "type": "module",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib/**/*",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "dsh": ">=0.2.0"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dockbar",
+    "multi-app",
+    "terminal",
+    "notification"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    },
+    "verifiedWith": "0.2.2-rc.5"
+  },
+  "scripts": {
+    "build": "node parts/build.mjs",
+    "test": "node --test test/plugin.test.mjs"
+  }
+}

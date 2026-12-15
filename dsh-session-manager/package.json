@@ -1,0 +1,41 @@
+{
+  "name": "dsh-session-manager",
+  "version": "1.6.0",
+  "license": "MIT",
+  "description": "会话管理工具：侧栏悬停删除、用当前模型重命名、会话状态标记、回滚某条提问并重新编辑；设置里归档搜索、批量放回与永久删除。",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "web"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "verifiedWith": "0.2.2-rc.5",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node parts/build.mjs",
+    "test": "node parts/build.mjs --check && node parts/smoke.mjs"
+  }
+}
